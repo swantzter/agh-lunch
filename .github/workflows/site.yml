@@ -23,9 +23,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Cache scrapes in case of temporary failures
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           key: menus-${{ github.run_id }}
           restore-keys: |
@@ -35,7 +35,7 @@ jobs:
             _site/assets
             _site/restaurants.json
       - name: Use Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
